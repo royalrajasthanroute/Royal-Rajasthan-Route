@@ -1,0 +1,22 @@
+/* ===== 1. Theme ===== */
+:root{--bg:#f9f4e9;--gold:#ffcf35;--line:#e3e2da;--soft:#f5f4ed;--green:#0d2822;--ink:#20231e;--blue:#14546e;--lg:#f0f6f1;--lb:#fff1e4;--sky:#ffe6d3;--sky2:#ffe0c7;--acc:#d9480f;--shadow:0 14px 40px rgba(13,40,34,.16)}
+/* ===== 2. Base ===== */
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;overflow-x:hidden;max-width:100%}
+body{background:var(--bg);color:var(--ink);font:500 15px/1.65 Manrope,system-ui,sans-serif;overflow-x:hidden;max-width:100%}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+button,select,input{font:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+[hidden]{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{width:min(1200px,92%);margin-inline:auto}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.08}
+h2{font-size:clamp(30px,4.2vw,50px)}h3{font-size:23px}
+section{padding-block:56px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:10px;border:1.5px solid var(--blue);background:var(--blue);color:#fff;font-weight:800;font-size:14px;transition:background .25s,color .25s,transform .2s,box-shadow .2s;touch-action:manipulation}
+.btn:active{background:#fff;color:var(--blue)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+.btn.sm{min-height:36px;padding:6px 14px;font-size:13px}
+.btn.yt{background:#f00;border-color:#f00}.btn.yt:active{background:#fff;color:#f00}
+.btn svg{width:18px;height:18px;fill:currentColor}
