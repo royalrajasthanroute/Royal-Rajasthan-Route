@@ -18,9 +18,12 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"TravelAgency","name":"Royal Rajasthan Route","url":"https://royalrajasthanroute.com/","telephone":"+917732966032","email":"contact@royalrajasthanroute.com","foundingDate":"2006-12-04","address":{"@type":"PostalAddress","addressLocality":"Jaipur","addressRegion":"Rajasthan","addressCountry":"IN"},"areaServed":"India","description":"Rajasthan, Golden Triangle, Himalaya, spiritual, wildlife and South India tour packages."}
 </script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I change the itinerary?","acceptedAnswer":{"@type":"Answer","text":"Yes. Hotels, cities, days and vehicle can be edited before you confirm."}},{"@type":"Question","name":"Which service levels do you offer?","acceptedAnswer":{"@type":"Answer","text":"Standard, Premium, VIP and VVIP."}},{"@type":"Question","name":"Do you run South India tours?","acceptedAnswer":{"@type":"Answer","text":"Yes, on request."}}]}</script>
 </head>
 <body>
+<div class="progress" id="prog"></div>
 <header class="site-header" id="header">
+  <div class="ann"><div class="wrap"><span>Up to 30% off on selected Rajasthan &amp; Golden Triangle tours</span><a data-tel href="tel:+917732966032">Call +91 77329 66032</a></div></div>
   <div class="wrap bar">
     <a class="brand" href="index.html" aria-label="Royal Rajasthan Route home"><img src="images/logo.png" alt="" onerror="this.remove()"><span>Royal Rajasthan Route</span></a>
     <nav class="nav" id="nav" aria-label="Main">
@@ -79,6 +82,7 @@
   <div class="wrap">
     <div class="sec-head"><div><h2>Pick an itinerary to start</h2><p>Handpicked multi-city journeys through royal Rajasthan and beyond. Every one can be edited.</p></div>
       <div class="cur" role="group" aria-label="Select currency"><span>Currency</span><div class="seg"><button data-cur="USD">USD</button><button data-cur="INR" class="on">INR</button></div></div></div>
+    <div class="fil" id="fil"><button class="on" data-f="all">All</button><button data-f="Rajasthan">Rajasthan</button><button data-f="North India">North India</button><button data-f="Spiritual">Spiritual</button><button data-f="Wildlife">Wildlife</button></div>
     <div class="pkgs" id="pkgs"></div>
     <p class="note" id="curNote">Prices are demo values per person. Final quote is confirmed in INR.</p>
     <div class="center"><a class="btn btn-primary" href="tour-packages.html">View all tour packages</a></div>
@@ -112,7 +116,40 @@
 <section class="sec">
   <div class="wrap trust">
     <div><h2>Planning India trips from Jaipur since 2006</h2><p>Royal Rajasthan Route has been a registered travel company since 4 December 2006. We sell Rajasthan tours, Golden Triangle circuits, Himalaya, spiritual, wildlife and North India journeys, plus South India on request.</p><a class="btn btn-gold" data-wa href="#" target="_blank" rel="noopener">Plan my trip on WhatsApp</a></div>
-    <ul class="facts"><li><b>2006</b><span>registered company</span></li><li><b>4</b><span>service levels, Standard to VVIP</span></li><li><b>100%</b><span>editable itineraries</span></li></ul>
+    <ul class="facts"><li><b data-n="20" data-s="+">0</b><span>years of experience since 2006</span></li><li style="display:none"><b>2006</b><span>registered company</span></li><li><b data-n="4">0</b><span>service levels, Standard to VVIP</span></li><li><b data-n="100" data-s="%">0</b><span>editable itineraries</span></li></ul>
+  </div>
+</section>
+<section class="sec alt">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>Plan it your way</h2><p>Choose days and service level to see a starting estimate. Your final quote is always custom.</p></div></div>
+    <div class="est">
+      <label>Trip length: <b id="dv">7</b> days<input type="range" id="days" min="3" max="15" value="7"></label>
+      <label>Service level<select id="lvl"><option value="1">Standard</option><option value="1.5">Premium</option><option value="2.4">VIP</option><option value="4">VVIP</option></select></label>
+      <label>Travellers<select id="pax"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>6</option></select></label>
+      <div class="est-out"><span>Estimated from</span><strong id="eo">₹0</strong><small>per person, demo estimate</small></div>
+      <a class="btn btn-gold" id="eb" data-wa href="#" target="_blank" rel="noopener">Get exact quote</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>What travellers say</h2><p>Sample reviews, replace with your real Google reviews.</p></div></div>
+    <div class="rev" id="rev">
+      <figure><blockquote>Our Rajasthan trip was changed three times before we left, and the team never complained.</blockquote><figcaption>Family from Delhi</figcaption></figure>
+      <figure><blockquote>The driver, hotels and timings were exactly what we asked for. Easy booking on WhatsApp.</blockquote><figcaption>Couple from Mumbai</figcaption></figure>
+      <figure><blockquote>Golden Triangle in five days, smooth from airport pickup to drop.</blockquote><figcaption>Group from the UK</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt">
+  <div class="wrap faq-w">
+    <h2>Questions before you book</h2>
+    <details><summary>Can I change the itinerary?</summary><p>Yes. Hotels, cities, days and vehicle can all be edited before you confirm.</p></details>
+    <details><summary>Which service levels do you offer?</summary><p>Standard, Premium, VIP and VVIP, each with its own hotels and vehicles.</p></details>
+    <details><summary>Do you run South India tours?</summary><p>Yes, on request. Message us your cities and dates.</p></details>
+    <details><summary>How do I pay?</summary><p>We confirm the quote in INR. Payment details are shared on booking.</p></details>
   </div>
 </section>
 </main>
@@ -129,6 +166,8 @@
   <div class="wrap copy">© <span id="yr">2026</span> Royal Rajasthan Route. All rights reserved.</div>
 </footer>
 
+<div class="mbar"><a data-tel href="tel:+917732966032">Call</a><a class="g" data-wa href="#" target="_blank" rel="noopener">WhatsApp</a><a href="tour-packages.html">Packages</a></div>
+<button class="totop" id="top" aria-label="Back to top">↑</button>
 <a class="wa-float" data-wa href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" width="30" height="30"><use href="#i-wa"/></svg></a>
 <script src="js/common.js"></script>
 <script src="js/homepage.js"></script>
