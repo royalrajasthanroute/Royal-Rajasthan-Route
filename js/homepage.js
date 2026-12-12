@@ -7,19 +7,20 @@ var CATS=[
 {n:'The Himalayas',d:'Hill towns, valleys and the Himalayan foothills.',o:'Monthly deal: 30% off',i:'himalayas'},
 {n:'Wildlife & Nature',d:'Ranthambore, Sariska and Corbett. Safaris depend on availability.',o:'Safari offers: 30% off',i:'wildlife'}];
 var PK=[
-{n:'Best of Rajasthan Tour Package',r:'Jaipur · Udaipur · Jodhpur · Jaisalmer',d:'5 Nights / 6 Days',p:21150,w:35250,i:'best-of-rajasthan'},
-{n:'Classic Golden Triangle Tour',r:'Delhi · Agra · Jaipur',d:'5 Nights / 6 Days',p:27850,w:39225,i:'golden-triangle-tour'},
-{n:'Complete Rajasthan Tour Package',r:'Jaipur · Udaipur · Jodhpur · Jaisalmer · Pushkar',d:'10 Nights / 11 Days',p:43540,w:72567,i:'complete-rajasthan'},
-{n:'Spiritual Varanasi & Ayodhya',r:'Varanasi · Ayodhya · Prayagraj',d:'6 Nights / 7 Days',p:24900,w:31125,i:'varanasi'},
-{n:'Ranthambore Wildlife Safari',r:'Jaipur · Ranthambore',d:'3 Nights / 4 Days',p:18400,w:23000,i:'ranthambore'},
-{n:'Jaisalmer Desert Camp Escape',r:'Jodhpur · Jaisalmer · Sam Dunes',d:'4 Nights / 5 Days',p:19800,w:26050,i:'desert-camp'}];
+{c:'Rajasthan',n:'Best of Rajasthan Tour Package',r:'Jaipur · Udaipur · Jodhpur · Jaisalmer',d:'5 Nights / 6 Days',p:21150,w:35250,i:'best-of-rajasthan'},
+{c:'North India',n:'Classic Golden Triangle Tour',r:'Delhi · Agra · Jaipur',d:'5 Nights / 6 Days',p:27850,w:39225,i:'golden-triangle-tour'},
+{c:'Rajasthan',n:'Complete Rajasthan Tour Package',r:'Jaipur · Udaipur · Jodhpur · Jaisalmer · Pushkar',d:'10 Nights / 11 Days',p:43540,w:72567,i:'complete-rajasthan'},
+{c:'Spiritual',n:'Spiritual Varanasi & Ayodhya',r:'Varanasi · Ayodhya · Prayagraj',d:'6 Nights / 7 Days',p:24900,w:31125,i:'varanasi'},
+{c:'Wildlife',n:'Ranthambore Wildlife Safari',r:'Jaipur · Ranthambore',d:'3 Nights / 4 Days',p:18400,w:23000,i:'ranthambore'},
+{c:'Rajasthan',n:'Jaisalmer Desert Camp Escape',r:'Jodhpur · Jaisalmer · Sam Dunes',d:'4 Nights / 5 Days',p:19800,w:26050,i:'desert-camp'}];
 var RATE=90,cur='INR';
 function img(f,a){return '<img src="images/'+f+'.jpg" alt="'+a+'" loading="lazy" onerror="this.remove()">'}
 function money(v){return cur==='INR'?'₹'+Math.round(v).toLocaleString('en-IN'):'$'+(v/RATE).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
 // Explore cards
 document.getElementById('cats').innerHTML=CATS.map(function(c){return '<a class="cat rv" href="tour-packages.html?category='+encodeURIComponent(c.n)+'"><span class="badge">'+c.o+'</span>'+img(c.i,c.n)+'<div class="cat-t"><h3>'+c.n+'</h3><p>'+c.d+'</p></div></a>'}).join('');
 // Packages
-function renderPk(){document.getElementById('pkgs').innerHTML=PK.map(function(p){var off=Math.round((1-p.p/p.w)*100);
+var FL='all';
+function renderPk(){document.getElementById('pkgs').innerHTML=PK.filter(function(p){return FL==='all'||p.c===FL}).map(function(p){var off=Math.round((1-p.p/p.w)*100);
 return '<article class="pkg rv in"><div class="pkg-img"><span class="off">'+off+'% OFF</span>'+img(p.i,p.n)+'</div><div class="pkg-b"><h3>'+p.n+'</h3><div class="route">'+p.r+'</div><span class="dur">'+p.d+'</span><div class="price-row"><span class="was">'+money(p.w)+'</span><span class="save">Save '+money(p.w-p.p)+'</span></div><span class="from">Starting from</span><div class="price">'+money(p.p)+' <small>/ person</small></div><div class="pkg-act"><a class="btn btn-primary" href="tour-packages.html">View details</a><a class="btn btn-line" target="_blank" rel="noopener" href="'+RRR.wa('Hello, I want to book: '+p.n)+'">Book now</a></div></div></article>'}).join('');
 document.getElementById('curNote').textContent=cur==='USD'?'Approx. USD at ₹'+RATE+' per $1. Final quote is in INR. Demo prices.':'Prices are demo values per person. Final quote is confirmed in INR.'}
 document.querySelectorAll('[data-cur]').forEach(function(b){b.addEventListener('click',function(){cur=b.dataset.cur;document.querySelectorAll('[data-cur]').forEach(function(x){x.classList.toggle('on',x===b)});renderPk()})});
@@ -51,4 +52,20 @@ else{window.open(RRR.wa((tab==='route'?'Please build a route. Start: ':'Please s
 // Reveal on scroll
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
 document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+
+// Filters
+document.querySelectorAll('#fil button').forEach(function(b){b.onclick=function(){FL=b.dataset.f;document.querySelectorAll('#fil button').forEach(function(x){x.classList.toggle('on',x===b)});renderPk()}});
+// Counters
+var co=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target,t=+el.dataset.n,s=el.dataset.s||'',st=performance.now();co.unobserve(el);(function f(n){var k=Math.min((n-st)/1400,1);el.textContent=Math.round(t*(1-Math.pow(1-k,3)))+s;if(k<1)requestAnimationFrame(f)})(st)})},{threshold:.6});
+document.querySelectorAll('[data-n]').forEach(function(el){co.observe(el)});
+// Estimator
+var dy=document.getElementById('days'),lv=document.getElementById('lvl'),px=document.getElementById('pax');
+function est(){var d=+dy.value,v=+lv.value,p=+px.value,disc=p>=4?.9:1,t=Math.round(d*2600*v*disc/50)*50;document.getElementById('dv').textContent=d;document.getElementById('eo').textContent='₹'+t.toLocaleString('en-IN');
+document.getElementById('eb').href=RRR.wa('Hello, I want a quote: '+d+' days, '+lv.options[lv.selectedIndex].text+', '+p+' travellers.')}
+[dy,lv,px].forEach(function(e){e.addEventListener('input',est)});est();
+// Progress, top button, 3D tilt, hero parallax
+var pg=document.getElementById('prog'),tp=document.getElementById('top'),hb=document.querySelector('.hero-bg');
+window.addEventListener('scroll',function(){var m=document.documentElement.scrollHeight-innerHeight;pg.style.width=(scrollY/m*100)+'%';tp.classList.toggle('show',scrollY>700);if(scrollY<innerHeight)hb.style.transform='translateY('+scrollY*.25+'px)'},{passive:true});
+tp.onclick=function(){scrollTo({top:0,behavior:'smooth'})};
+if(matchMedia('(hover:hover)').matches)document.addEventListener('mousemove',function(e){var c=e.target.closest&&e.target.closest('.pkg,.cat');if(!c)return;var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.setProperty('--rx',(-y*6)+'deg');c.style.setProperty('--ry',(x*6)+'deg')});
 })();
