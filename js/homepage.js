@@ -1,98 +1,3 @@
-royalrajasthanroute
-Royal-Rajasthan-Route
-Repository navigation
-Code
-Issues
-Pull requests
-Agents
-Actions
-Projects
-Security and quality
-Insights
-Settings
-Royal-Rajasthan-Route/js
-/
-homepage.js
-in
-main
-
-Edit
-
-Preview
-Indent mode
-
-Spaces
-Indent size
-
-2
-Line wrap mode
-
-No wrap
-Editing homepage.js file contents
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
-15
-16
-17
-18
-19
-20
-21
-22
-23
-24
-25
-26
-27
-28
-29
-30
-31
-32
-33
-34
-35
-36
-37
-38
-39
-40
-41
-42
-43
-44
-45
-46
-47
-48
-49
-50
-51
-52
-53
-54
-55
-56
-57
-58
-59
-60
-61
-62
-63
-64
 (()=>{
 'use strict';
 /* ===== SETTINGS: paste your image links here (between quotes) ===== */
@@ -157,4 +62,40 @@ function show(i){
   track.style.transform=`translateX(${-first*w}px)`;
   slides.forEach((s,j)=>s.classList.toggle('mid',j===idx));
   $$('#dots i').forEach((d,j)=>d.classList.toggle('on',j===idx));
-Use Control + Shift + m to toggle the tab key moving focus. Alternatively, use esc then tab to move to the next interactive element on the page.
+}
+const play=()=>{clearInterval(timer);timer=setInterval(()=>show(idx+1),3500)};
+$('#next').onclick=()=>{show(idx+1);play()};$('#prev').onclick=()=>{show(idx-1);play()};
+$('#car').onmouseenter=()=>clearInterval(timer);$('#car').onmouseleave=play;
+addEventListener('resize',()=>show(idx));show(0);play();
+
+/* category cards */
+$('#cats').innerHTML=CATS.map(c=>`<a class="cat" data-q="${c.t.split(' ')[0]}"><span class="tag">${c.tag}</span><div class="ph" style="--c1:${c.c[0]};--c2:${c.c[1]}" data-k="${c.k}"></div><div class="cap"><h3>${c.t}</h3><p>${c.d}</p></div></a>`).join('');
+$$('#cats .ph').forEach(e=>bg(e,e.dataset.k));
+
+/* packages + currency */
+let cur='INR';
+const fmt=v=>cur==='INR'?'₹'+Math.round(v).toLocaleString('en-IN'):'$'+(v/USD_RATE).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function render(list){
+  $('#pk').innerHTML=list.map(t=>{
+    const old=t.inr/(1-t.off/100);
+    return `<article class="card"><div class="img"><span class="off">${t.off}% OFF</span><div class="ph" style="--c1:${t.c[0]};--c2:${t.c[1]}" data-k="${t.k}"></div></div><div class="cb"><h3>${t.t}</h3><p class="route">${t.r}</p><span class="dur">${t.n}</span><div><span class="old">${fmt(old)}</span><span class="save">Save ${fmt(old-t.inr)}</span></div><div>Starting from<div class="price">${fmt(t.inr)} <small>/ person</small></div></div><div class="btns"><a class="btn" href="#contact" data-wa="Please send details of: ${t.t}">View details</a><a class="btn gold" data-wa="I want to book: ${t.t}">Book now</a></div></div></article>`}).join('');
+  $$('#pk .ph').forEach(e=>bg(e,e.dataset.k));
+  $$('#pk [data-wa]').forEach(a=>{a.href=waURL(a.dataset.wa);a.target='_blank';a.rel='noopener'});
+  $('#none').hidden=list.length>0;
+}
+let shown=TOURS;render(shown);
+$$('.cur button').forEach(b=>b.onclick=()=>{
+  cur=b.dataset.cur;$$('.cur button').forEach(x=>x.classList.toggle('on',x===b));
+  $('#rate').textContent=cur==='USD'?`Approx. USD at ₹${USD_RATE} per $1. Final quote in INR.`:'Prices in Indian Rupees per person.';
+  render(shown);
+});
+
+/* search */
+function search(q,d){
+  q=(q||'').toLowerCase();d=(d||'').toLowerCase();
+  shown=TOURS.filter(t=>{const s=(t.t+' '+t.r+' '+t.cat).toLowerCase();return (!q||s.includes(q))&&(!d||s.includes(d))});
+  render(shown);$('#packages').scrollIntoView();
+}
+$('#t1').onsubmit=e=>{e.preventDefault();search($('#q').value.trim(),$('#dest').value)};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-q]');if(a){$('#q').value=a.dataset.q;search(a.dataset.q,'')}});
+})();
