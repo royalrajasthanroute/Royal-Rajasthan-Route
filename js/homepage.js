@@ -1,101 +1,54 @@
-(()=>{
+(function(){
 'use strict';
-/* ===== SETTINGS: paste your image links here (between quotes) ===== */
-const WHATSAPP = '917732966032';
-const USD_RATE = 90; // 1 USD = ₹90
-const IMAGES = {
-  hero:'', rajasthan:'', golden:'', spiritual:'', himalaya:'', wildlife:'', south:'',
-  p1:'', p2:'', p3:'', p4:'', p5:'', p6:''
-};
-const CATS = [
-  {k:'rajasthan',t:'Rajasthan',d:'Palace cities, lakes and evenings in the Thar Desert.',tag:'Up to 30% off',c:['#b8862f','#0f2a43']},
-  {k:'golden',t:'Golden Triangle',d:'Delhi, Agra and Jaipur: a classic introduction to North India.',tag:'Weekend offer: 30% off',c:['#2d6a9f','#0f2a43']},
-  {k:'spiritual',t:'Spiritual & Pilgrimage Tours',d:'Varanasi, Ayodhya, Mathura and Chitrakoot.',tag:'Group rates: 30% off',c:['#a4552a','#1d2733']},
-  {k:'himalaya',t:'The Himalayas',d:'Hill towns, valleys and the Himalayan foothills.',tag:'Monthly deal: 30% off',c:['#2f7a5a','#0f2a43']},
-  {k:'wildlife',t:'Wildlife & Nature',d:'Ranthambore, Sariska and Corbett. Safaris depend on availability.',tag:'Safari offers: 30% off',c:['#4f6b2f','#14261c']}
-];
-const TOURS = [
-  {k:'p1',t:'Best of Rajasthan Tour Package',r:'Jaipur · Udaipur · Jodhpur · Jaisalmer',n:'5 Nights / 6 Days',inr:21150,off:40,cat:'Rajasthan',c:['#c08a3a','#6b3a1f']},
-  {k:'p2',t:'Classic Golden Triangle Tour',r:'Delhi · Agra · Jaipur',n:'5 Nights / 6 Days',inr:27850,off:29,cat:'Golden Triangle',c:['#3b7db5','#173d5e']},
-  {k:'p3',t:'Complete Rajasthan Tour Package',r:'Jaipur · Udaipur · Jodhpur · Jaisalmer · Pushkar',n:'10 Nights / 11 Days',inr:43540,off:40,cat:'Rajasthan',c:['#8a6a4a','#2a3b4d']},
-  {k:'p4',t:'Spiritual India: Varanasi & Ayodhya',r:'Varanasi · Ayodhya · Mathura',n:'6 Nights / 7 Days',inr:32400,off:20,cat:'Spiritual',c:['#2d6a9f','#a4552a']},
-  {k:'p5',t:'Ranthambore & Sariska Wildlife',r:'Jaipur · Ranthambore · Sariska',n:'4 Nights / 5 Days',inr:29900,off:20,cat:'Wildlife',c:['#4f6b2f','#14261c']},
-  {k:'p6',t:'Desert Camp & Jaisalmer Escape',r:'Jodhpur · Jaisalmer · Sam Dunes',n:'3 Nights / 4 Days',inr:18900,off:24,cat:'Rajasthan',c:['#d09a4a','#7a4a22']}
-];
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const bg=(el,k)=>{ if(IMAGES[k]) el.style.backgroundImage=`url("${IMAGES[k]}")`; };
-const waURL=m=>`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(m)}`;
-
-/* hero + WhatsApp links */
-bg($('.hero-bg'),'hero');
-$$('[data-wa]').forEach(a=>{const m=a.dataset.wa||'Hello Royal Rajasthan Route, I want to plan a trip.';a.href=waURL(m);a.target='_blank';a.rel='noopener'});
-
-/* mobile menu */
-const burger=$('#burger'),nav=$('#nav');
-burger.onclick=()=>{const o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o)};
-nav.onclick=e=>{if(e.target.tagName==='A'){nav.classList.remove('open');burger.setAttribute('aria-expanded',false)}};
-
-/* finder tabs */
-$$('.tabs button').forEach(b=>b.onclick=()=>{
-  $$('.tabs button,.panel').forEach(x=>x.classList.remove('on'));
-  b.classList.add('on');$('#'+b.dataset.tab).classList.add('on');
-});
-$$('[data-wa-form]').forEach(f=>f.onsubmit=e=>{
-  e.preventDefault();
-  const lines=[...new FormData(f)].map(([k,v])=>`${k}: ${v}`);
-  window.open(waURL(`${f.dataset.waForm}\n`+lines.join('\n')),'_blank','noopener');
-});
-
-/* carousel */
-const track=$('#track'),dots=$('#dots');let idx=0,timer;
-CATS.forEach((c,i)=>{
-  track.insertAdjacentHTML('beforeend',`<a class="slide"><div class="ph" style="--c1:${c.c[0]};--c2:${c.c[1]}" data-k="${c.k}"></div><div class="cap"><h3>${c.t}</h3><small>${c.tag}</small></div></a>`);
-  dots.insertAdjacentHTML('beforeend','<i></i>');
-});
-$$('#track .ph').forEach(e=>bg(e,e.dataset.k));
-const slides=$$('.slide');
-const per=()=>innerWidth>1000?3:innerWidth>640?2:1;
-function show(i){
-  idx=(i+CATS.length)%CATS.length;
-  const w=slides[0].offsetWidth+20, p=per();
-  const first=Math.min(idx,CATS.length-p);
-  track.style.transform=`translateX(${-first*w}px)`;
-  slides.forEach((s,j)=>s.classList.toggle('mid',j===idx));
-  $$('#dots i').forEach((d,j)=>d.classList.toggle('on',j===idx));
-}
-const play=()=>{clearInterval(timer);timer=setInterval(()=>show(idx+1),3500)};
-$('#next').onclick=()=>{show(idx+1);play()};$('#prev').onclick=()=>{show(idx-1);play()};
-$('#car').onmouseenter=()=>clearInterval(timer);$('#car').onmouseleave=play;
-addEventListener('resize',()=>show(idx));show(0);play();
-
-/* category cards */
-$('#cats').innerHTML=CATS.map(c=>`<a class="cat" data-q="${c.t.split(' ')[0]}"><span class="tag">${c.tag}</span><div class="ph" style="--c1:${c.c[0]};--c2:${c.c[1]}" data-k="${c.k}"></div><div class="cap"><h3>${c.t}</h3><p>${c.d}</p></div></a>`).join('');
-$$('#cats .ph').forEach(e=>bg(e,e.dataset.k));
-
-/* packages + currency */
-let cur='INR';
-const fmt=v=>cur==='INR'?'₹'+Math.round(v).toLocaleString('en-IN'):'$'+(v/USD_RATE).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-function render(list){
-  $('#pk').innerHTML=list.map(t=>{
-    const old=t.inr/(1-t.off/100);
-    return `<article class="card"><div class="img"><span class="off">${t.off}% OFF</span><div class="ph" style="--c1:${t.c[0]};--c2:${t.c[1]}" data-k="${t.k}"></div></div><div class="cb"><h3>${t.t}</h3><p class="route">${t.r}</p><span class="dur">${t.n}</span><div><span class="old">${fmt(old)}</span><span class="save">Save ${fmt(old-t.inr)}</span></div><div>Starting from<div class="price">${fmt(t.inr)} <small>/ person</small></div></div><div class="btns"><a class="btn" href="#contact" data-wa="Please send details of: ${t.t}">View details</a><a class="btn gold" data-wa="I want to book: ${t.t}">Book now</a></div></div></article>`}).join('');
-  $$('#pk .ph').forEach(e=>bg(e,e.dataset.k));
-  $$('#pk [data-wa]').forEach(a=>{a.href=waURL(a.dataset.wa);a.target='_blank';a.rel='noopener'});
-  $('#none').hidden=list.length>0;
-}
-let shown=TOURS;render(shown);
-$$('.cur button').forEach(b=>b.onclick=()=>{
-  cur=b.dataset.cur;$$('.cur button').forEach(x=>x.classList.toggle('on',x===b));
-  $('#rate').textContent=cur==='USD'?`Approx. USD at ₹${USD_RATE} per $1. Final quote in INR.`:'Prices in Indian Rupees per person.';
-  render(shown);
-});
-
-/* search */
-function search(q,d){
-  q=(q||'').toLowerCase();d=(d||'').toLowerCase();
-  shown=TOURS.filter(t=>{const s=(t.t+' '+t.r+' '+t.cat).toLowerCase();return (!q||s.includes(q))&&(!d||s.includes(d))});
-  render(shown);$('#packages').scrollIntoView();
-}
-$('#t1').onsubmit=e=>{e.preventDefault();search($('#q').value.trim(),$('#dest').value)};
-document.addEventListener('click',e=>{const a=e.target.closest('[data-q]');if(a){$('#q').value=a.dataset.q;search(a.dataset.q,'')}});
+var CATS=[
+{n:'Rajasthan',d:'Palace cities, lakes and evenings in the Thar Desert.',o:'Up to 30% off',i:'rajasthan'},
+{n:'Golden Triangle',d:'Delhi, Agra and Jaipur: a classic introduction to North India.',o:'Weekend offer: 30% off',i:'golden-triangle'},
+{n:'Spiritual & Pilgrimage Tours',d:'Varanasi, Ayodhya, Mathura and Chitrakoot.',o:'Group rates: 30% off',i:'spiritual'},
+{n:'The Himalayas',d:'Hill towns, valleys and the Himalayan foothills.',o:'Monthly deal: 30% off',i:'himalayas'},
+{n:'Wildlife & Nature',d:'Ranthambore, Sariska and Corbett. Safaris depend on availability.',o:'Safari offers: 30% off',i:'wildlife'}];
+var PK=[
+{n:'Best of Rajasthan Tour Package',r:'Jaipur · Udaipur · Jodhpur · Jaisalmer',d:'5 Nights / 6 Days',p:21150,w:35250,i:'best-of-rajasthan'},
+{n:'Classic Golden Triangle Tour',r:'Delhi · Agra · Jaipur',d:'5 Nights / 6 Days',p:27850,w:39225,i:'golden-triangle-tour'},
+{n:'Complete Rajasthan Tour Package',r:'Jaipur · Udaipur · Jodhpur · Jaisalmer · Pushkar',d:'10 Nights / 11 Days',p:43540,w:72567,i:'complete-rajasthan'},
+{n:'Spiritual Varanasi & Ayodhya',r:'Varanasi · Ayodhya · Prayagraj',d:'6 Nights / 7 Days',p:24900,w:31125,i:'varanasi'},
+{n:'Ranthambore Wildlife Safari',r:'Jaipur · Ranthambore',d:'3 Nights / 4 Days',p:18400,w:23000,i:'ranthambore'},
+{n:'Jaisalmer Desert Camp Escape',r:'Jodhpur · Jaisalmer · Sam Dunes',d:'4 Nights / 5 Days',p:19800,w:26050,i:'desert-camp'}];
+var RATE=90,cur='INR';
+function img(f,a){return '<img src="images/'+f+'.jpg" alt="'+a+'" loading="lazy" onerror="this.remove()">'}
+function money(v){return cur==='INR'?'₹'+Math.round(v).toLocaleString('en-IN'):'$'+(v/RATE).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+// Explore cards
+document.getElementById('cats').innerHTML=CATS.map(function(c){return '<a class="cat rv" href="tour-packages.html?category='+encodeURIComponent(c.n)+'"><span class="badge">'+c.o+'</span>'+img(c.i,c.n)+'<div class="cat-t"><h3>'+c.n+'</h3><p>'+c.d+'</p></div></a>'}).join('');
+// Packages
+function renderPk(){document.getElementById('pkgs').innerHTML=PK.map(function(p){var off=Math.round((1-p.p/p.w)*100);
+return '<article class="pkg rv in"><div class="pkg-img"><span class="off">'+off+'% OFF</span>'+img(p.i,p.n)+'</div><div class="pkg-b"><h3>'+p.n+'</h3><div class="route">'+p.r+'</div><span class="dur">'+p.d+'</span><div class="price-row"><span class="was">'+money(p.w)+'</span><span class="save">Save '+money(p.w-p.p)+'</span></div><span class="from">Starting from</span><div class="price">'+money(p.p)+' <small>/ person</small></div><div class="pkg-act"><a class="btn btn-primary" href="tour-packages.html">View details</a><a class="btn btn-line" target="_blank" rel="noopener" href="'+RRR.wa('Hello, I want to book: '+p.n)+'">Book now</a></div></div></article>'}).join('');
+document.getElementById('curNote').textContent=cur==='USD'?'Approx. USD at ₹'+RATE+' per $1. Final quote is in INR. Demo prices.':'Prices are demo values per person. Final quote is confirmed in INR.'}
+document.querySelectorAll('[data-cur]').forEach(function(b){b.addEventListener('click',function(){cur=b.dataset.cur;document.querySelectorAll('[data-cur]').forEach(function(x){x.classList.toggle('on',x===b)});renderPk()})});
+renderPk();
+// Coverflow
+var cf=document.getElementById('cf'),dots=document.getElementById('cfDots'),idx=0,timer;
+var SL=[{n:'Spiritual & Pilgrimage Tours',o:CATS[2].o,i:'spiritual'},{n:'The Himalayas Tours',o:CATS[3].o,i:'himalayas'},{n:'Wildlife & Nature Tours',o:CATS[4].o,i:'wildlife'},{n:'Rajasthan Tours',o:CATS[0].o,i:'rajasthan'},{n:'Golden Triangle Tours',o:CATS[1].o,i:'golden-triangle'}];
+cf.innerHTML=SL.map(function(s,k){return '<div class="cf-item" data-k="'+k+'">'+img(s.i,s.n)+'<div><h3>'+s.n+'</h3><small>'+s.o+'</small></div></div>'}).join('');
+dots.innerHTML=SL.map(function(_,k){return '<button aria-label="Slide '+(k+1)+'" data-k="'+k+'"></button>'}).join('');
+function pos(){var n=SL.length;cf.querySelectorAll('.cf-item').forEach(function(el,k){var d=((k-idx+n+Math.floor(n/2))%n)-Math.floor(n/2);el.dataset.p=d;el.style.visibility=Math.abs(d)>2?'hidden':'visible'});dots.querySelectorAll('button').forEach(function(b,k){b.classList.toggle('on',k===idx)})}
+function go(k){idx=(k+SL.length)%SL.length;pos()}
+function auto(){clearInterval(timer);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)timer=setInterval(function(){go(idx+1)},3500)}
+document.getElementById('cfNext').onclick=function(){go(idx+1);auto()};
+document.getElementById('cfPrev').onclick=function(){go(idx-1);auto()};
+dots.onclick=function(e){if(e.target.dataset.k){go(+e.target.dataset.k);auto()}};
+cf.onclick=function(e){var it=e.target.closest('.cf-item');if(it){go(+it.dataset.k);auto()}};
+cf.onmouseenter=function(){clearInterval(timer)};cf.onmouseleave=auto;
+var sx=0;cf.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+cf.addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40){go(idx+(d<0?1:-1));auto()}});
+go(3);auto();
+// Finder tabs
+var T={search:['Destination','City or tour','Search','e.g. Udaipur honeymoon'],route:['Starting city','Route (cities in order)','Build route','Jaipur → Udaipur → Jaisalmer'],quote:['Destination','Dates & travellers','Request quote','e.g. 15 Jan, 4 adults']};
+var tab='search';
+document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){tab=b.dataset.tab;document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x===b)});var t=T[tab];document.getElementById('l1').textContent=t[0];document.getElementById('l2').textContent=t[1];document.getElementById('go').textContent=t[2];document.getElementById('q').placeholder=t[3]}});
+document.querySelectorAll('#chips button').forEach(function(b){b.onclick=function(){document.getElementById('q').value=b.textContent;document.getElementById('q').focus()}});
+document.getElementById('finderForm').onsubmit=function(e){e.preventDefault();var d=document.getElementById('dest').value,q=document.getElementById('q').value.trim();
+if(tab==='search'){location.href='tour-packages.html?destination='+encodeURIComponent(d)+'&q='+encodeURIComponent(q)}
+else{window.open(RRR.wa((tab==='route'?'Please build a route. Start: ':'Please send a quotation. Destination: ')+(d||'not selected')+'. Details: '+q),'_blank','noopener')}};
+// Reveal on scroll
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
 })();
